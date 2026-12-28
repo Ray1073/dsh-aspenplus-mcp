@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aspenplus-mcp"
+version = "0.1.0"
+description = "MCP server for Aspen Plus process simulation integration"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Daniel B"}
+]
+dependencies = [
+    "mcp>=2.3.0,<3",  # uses mcp.server.mcpserver.MCPServer (mcp 2.x API)
+    "pydantic>=2.0",
+    "pywin32>=306; platform_system=='Windows'",
+    "numpy>=1.20.0",  # Required by vendored aspen_interface.py
+]
+
+# Note: aspen_interface.py is vendored (unmodified) from:
+# https://github.com/YouMayCallMeJesus/AspenPlus-Python-Interface
+# It is NOT covered by the MIT license above - see THIRD_PARTY_NOTICES.md
+
+[project.scripts]
+aspenplus-mcp = "aspenplus_mcp.server:run"
+
+# Dev dependencies (installed automatically by `uv sync`;
+# with pip: `pip install --group dev` (pip >= 25.1))
+[dependency-groups]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+# aspen_interface.py is vendored – keep it close to upstream for diffs/updates
+extend-exclude = "aspen_interface\\.py"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

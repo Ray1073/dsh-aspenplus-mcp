@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Aspen Plus 流程模拟",
+    "description": "给选定的工作区接上 Aspen Plus MCP：mcp__aspenplus__ 下有 open_simulation、run_simulation、get_value、set_value、close_simulation、place_block、delete_block、place_stream、connect_stream、save_simulation 10 个工具。只有「设置 → 工作区挂载」里勾选的工作区会话会加载这些工具，别的工区看不到也不占上下文。用之前本机要装好 Aspen Plus；只拿副本试，别动正式文件。"
+  }
+}

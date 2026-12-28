@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Aspen Plus simulation",
+    "description": "Connects the Aspen Plus MCP server to the workspaces you choose, adding ten mcp__aspenplus__ tools: open_simulation, run_simulation, get_value, set_value, close_simulation, place_block, delete_block, place_stream, connect_stream and save_simulation. Tools load only for sessions in the workspaces selected under Settings → Workspace mounting and stay out of other workspaces' context. Requires Windows with Aspen Plus installed; test on copies only."
+  }
+}
