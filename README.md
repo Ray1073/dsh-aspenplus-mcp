@@ -2,7 +2,7 @@
 
 # Aspen Plus 流程模拟
 
-[![M8ven Score](https://m8ven.ai/badge/mcp/ray1073-dsh-aspenplus-mcp)](https://m8ven.ai/mcp/ray1073/dsh-aspenplus-mcp?s=readme)
+[![M8ven Score](https://m8ven.ai/badge/mcp/ray1073-dsh-aspenplus-mcp-eyvyvd?v=26cc7eeb58795d84cc4af8aef7467e18)](https://m8ven.ai/mcp/ray1073/dsh-aspenplus-mcp-eyvyvd?s=readme)
 
 把 Aspen Plus MCP（aspenplus-mcp 0.1.0）接进选定的 DSH 工作区。
 
