@@ -6,6 +6,7 @@ from typing import Annotated, Any, TypeVar
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp_types import ToolAnnotations
 from pydantic import Field
 
 from .aspen_wrapper import AspenPlusWrapper
@@ -13,6 +14,16 @@ from .aspen_wrapper import AspenPlusWrapper
 logger = logging.getLogger(__name__)
 
 T = TypeVar("T")
+
+
+def _hints(*, read_only: bool, destructive: bool, idempotent: bool) -> ToolAnnotations:
+    """Explicit MCP tool hints for a tool that operates only on this machine."""
+    return ToolAnnotations(
+        read_only_hint=read_only,
+        destructive_hint=destructive,
+        idempotent_hint=idempotent,
+        open_world_hint=False,
+    )
 
 
 def _call(tool: str, fn: Callable[..., T], *args: Any) -> T:
@@ -37,7 +48,7 @@ def register_tools(mcp: MCPServer, aspen: AspenPlusWrapper) -> None:
     event loop thread, so all COM calls stay on one thread.
     """
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=False, destructive=True, idempotent=True))
     async def open_simulation(
         filepath: Annotated[str, Field(description="Path to the Aspen Plus simulation file")],
         use_enhanced: Annotated[
@@ -50,13 +61,13 @@ def register_tools(mcp: MCPServer, aspen: AspenPlusWrapper) -> None:
         mode = "enhanced" if use_enhanced else "basic"
         return f"Successfully opened simulation ({mode} mode): {filepath}"
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=False, destructive=True, idempotent=True))
     async def run_simulation() -> str:
         """Run the current Aspen Plus simulation"""
         _call("run_simulation", aspen.run_simulation)
         return "Simulation completed successfully"
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=True, destructive=False, idempotent=True))
     async def get_value(
         path: Annotated[
             str,
@@ -69,7 +80,7 @@ def register_tools(mcp: MCPServer, aspen: AspenPlusWrapper) -> None:
         value = _call("get_value", aspen.get_value, path)
         return f"Value at {path}: {value}"
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=False, destructive=True, idempotent=True))
     async def set_value(
         path: Annotated[str, Field(description="Node path to the parameter")],
         value: Annotated[int | float | str, Field(description="Value to set (number or string)")],
@@ -78,13 +89,13 @@ def register_tools(mcp: MCPServer, aspen: AspenPlusWrapper) -> None:
         _call("set_value", aspen.set_value, path, value)
         return f"Successfully set {path} to {value}"
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=False, destructive=True, idempotent=True))
     async def close_simulation() -> str:
         """Close the current Aspen Plus simulation"""
         _call("close_simulation", aspen.close)
         return "Simulation closed"
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=False, destructive=False, idempotent=False))
     async def place_block(
         block_name: Annotated[str, Field(description="Name for the new block")],
         equipment_type: Annotated[
@@ -98,7 +109,7 @@ def register_tools(mcp: MCPServer, aspen: AspenPlusWrapper) -> None:
         _call("place_block", aspen.place_block, block_name, equipment_type)
         return f"Successfully placed {equipment_type} block: {block_name}"
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=False, destructive=True, idempotent=True))
     async def delete_block(
         block_name: Annotated[str, Field(description="Name of the block to delete")],
     ) -> str:
@@ -106,7 +117,7 @@ def register_tools(mcp: MCPServer, aspen: AspenPlusWrapper) -> None:
         _call("delete_block", aspen.delete_block, block_name)
         return f"Successfully deleted block: {block_name}"
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=False, destructive=False, idempotent=False))
     async def place_stream(
         stream_name: Annotated[str, Field(description="Name for the new stream")],
         stream_type: Annotated[
@@ -117,7 +128,7 @@ def register_tools(mcp: MCPServer, aspen: AspenPlusWrapper) -> None:
         _call("place_stream", aspen.place_stream, stream_name, stream_type)
         return f"Successfully placed {stream_type} stream: {stream_name}"
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=False, destructive=False, idempotent=True))
     async def connect_stream(
         block_name: Annotated[str, Field(description="Name of the block")],
         stream_name: Annotated[str, Field(description="Name of the stream")],
@@ -127,7 +138,7 @@ def register_tools(mcp: MCPServer, aspen: AspenPlusWrapper) -> None:
         _call("connect_stream", aspen.connect_stream, block_name, stream_name, port_name)
         return f"Successfully connected {stream_name} to {block_name}.{port_name}"
 
-    @mcp.tool()
+    @mcp.tool(annotations=_hints(read_only=False, destructive=True, idempotent=True))
     async def save_simulation(
         filename: Annotated[
             str | None, Field(description="Optional: new filename to save as")

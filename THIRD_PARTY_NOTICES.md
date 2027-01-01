@@ -9,13 +9,16 @@
 - 名称：aspenplus-mcp（AspenPlus MCP Server）
 - 来源：<https://github.com/brack101/AspenPlus-MCP-Server>
 - 快照：上游 `main` 分支，commit `20329e188b8fa06fef26f8537de276e37b408239`（2026-11-18）
-- 位置：`aspenplus-mcp-main/`（上游 17 个文件原样保留：`src/`、`tests/`、`README.md`、`pyproject.toml`、`uv.lock`、`mcp-2.4.0-py3-none-any.whl` 等）
+- 位置：`aspenplus-mcp-main/`（上游 17 个文件都在：`src/`、`tests/`、`README.md`、`pyproject.toml`、`uv.lock`、`mcp-2.4.0-py3-none-any.whl` 等）
 - 许可：上游 `pyproject.toml` 写 `license = {text = "MIT"}`，README 也写 MIT
   （"The code of this project is licensed under the MIT license."）；但仓库里目前**没有单独的 LICENSE 文件**。
   MIT 要求在副本里保留版权声明和许可声明；上游快照里没有可保留的 LICENSE 文件，这里如实注明来源与许可。
 - 例外：`aspen_interface.py` 是另外夹带的第三方代码，**不在 MIT 范围内**，见下一节。
-- 改动：没有改上游业务代码。外层包装 `index.js`、`client.js`、`aspen_server_entry.py`、
-  `cordis.patch.yml`、`locale/`、`skills/`、`icon.svg` 是本仓库加的。
+- 改动：外层包装 `index.js`、`client.js`、`aspen_server_entry.py`、`cordis.patch.yml`、`locale/`、`skills/`、`icon.svg` 是本仓库加的。
+- 对上游客复制改了一处（2027-01-01）：`aspenplus-mcp-main/src/aspenplus_mcp/tools.py` 的 10 个
+  `@mcp.tool(...)` 加了 `ToolAnnotations`（`readOnlyHint` / `destructiveHint` / `idempotentHint` /
+  `openWorldHint` 都显式给布尔值，`openWorldHint` 均为 false），是按 M8ven 的质量建议补的提示注解。
+  业务逻辑和其它上游文件没动。
 
 ## 上游里夹带的第三方代码：aspen_interface.py（不归 MIT，无正式许可文件）
 
