@@ -2,6 +2,8 @@
 
 # Aspen Plus 流程模拟
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/ray1073-dsh-aspenplus-mcp-eyvyvd?v=26cc7eeb58795d84cc4af8aef7467e18)](https://m8ven.ai/mcp/ray1073-dsh-aspenplus-mcp-eyvyvd?s=readme)
+
 把 Aspen Plus MCP（aspenplus-mcp 0.1.0）接进选定的 DSH 工作区。
 
 - 在选定工作区（默认 = 插件目录的上一级）或它下面的目录里工作的会话，会在自己的作用域里挂上 MCP 客户端，露出 10 个工具：`mcp__aspenplus__open_simulation`、`run_simulation`、`get_value`、`set_value`、`close_simulation`、`place_block`、`delete_block`、`place_stream`、`connect_stream`、`save_simulation`。
