@@ -63,3 +63,9 @@ Copyright (C) 2026 Ray1073
 随仓库分发的第三方源码（aspenplus-mcp 0.1.0：上游标 MIT；其中夹带的 `aspen_interface.py` 不归 MIT，
 没有正式许可文件，只有作者的可用声明）和运行时依赖的许可说明见
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## 致谢
+
+- [brack101/AspenPlus-MCP-Server](https://github.com/brack101/AspenPlus-MCP-Server)（MIT）的作者与贡献者：本插件封装并随仓库分发其源码 0.1.0。
+- [YouMayCallMeJesus/AspenPlus-Python-Interface](https://github.com/YouMayCallMeJesus/AspenPlus-Python-Interface)：上游夹带的 `aspen_interface.py` 来自该项目，作者 Richard Wolfgang ten Hagen。
+- 完整来源、版本与改动记录见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
